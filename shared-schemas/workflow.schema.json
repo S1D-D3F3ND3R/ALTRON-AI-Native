@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://altron.local/schemas/workflow.schema.json",
+  "title": "A.L.T.R.O.N. Cross-Platform Workflow Recipe",
+  "type": "object",
+  "required": [
+    "skill_id",
+    "trigger_phrases",
+    "platform",
+    "permission_tier",
+    "steps"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "trigger_phrases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "android_arm64",
+        "pc_cpu_16gb",
+        "pc_gpu_rtx",
+        "cross_platform"
+      ]
+    },
+    "permission_tier": {
+      "type": "string",
+      "enum": [
+        "auto_approved",
+        "reversible_audit",
+        "hard_confirmation"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "params"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "verified_runs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

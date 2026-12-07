@@ -1,0 +1,36 @@
+# Gradle & Android
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.iml
+.idea/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Signing & Secrets (NEVER commit credentials)
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+*.secret
+
+# Local AI Models (Keep large weights out of Git)
+models/**/*.litertlm
+models/**/*.task
+models/**/*.gguf
+models/**/*.onnx
+models/**/*.bin
+models/**/*.tflite
+models/**/*.tar.bz2
+android/app/src/main/assets/models/
+
+# OS & Temp
+.DS_Store
+Thumbs.db

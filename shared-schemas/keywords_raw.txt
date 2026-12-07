@@ -1,0 +1,7 @@
+# shared-schemas/keywords_raw.txt (boosting score :boost and threshold #threshold)
+altron :1.5 #0.35 @ALTRON
+hey altron :1.5 #0.30 @ALTRON
+hey al :1.8 #0.45 @AL
+yo al :1.8 #0.45 @AL
+arey altron :1.6 #0.35 @ALTRON
+oye altron :1.6 #0.35 @ALTRON

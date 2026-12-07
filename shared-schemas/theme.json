@@ -1,0 +1,25 @@
+{
+  "theme_name": "altron_noir_surgical_crimson",
+  "surfaces": {
+    "canvas": "#09090B",
+    "elevated": "#121215",
+    "modal": "#1B1B1F",
+    "border_hairline": "#27272A",
+    "amoled_voice_bg": "#000000"
+  },
+  "brand": {
+    "primary_accent": "#E11D48",
+    "secondary_accent": "#FB7185",
+    "text_primary": "#F4F4F5",
+    "text_muted": "#8E8E93"
+  },
+  "states": {
+    "off": "#52525B",
+    "standby": "#E11D48",
+    "listening": "#F4F4F5",
+    "thinking": "#E11D48",
+    "speaking": "#FB7185",
+    "verified": "#10B981",
+    "safety_gate": "#F59E0B"
+  }
+}
