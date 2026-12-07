@@ -173,7 +173,7 @@ class AltronOrchestrator(
 
             is ParsedCommand.QuickNote -> {
                 repository.saveQuickNote(command.noteText)
-                Triple("Saved local note: "${command.noteText}".", ExecutionPath.FAST_PATH, "save_quick_note")
+                Triple("Saved local note: \"${command.noteText}\".", ExecutionPath.FAST_PATH, "save_quick_note")
             }
 
             is ParsedCommand.DraftEmail -> {

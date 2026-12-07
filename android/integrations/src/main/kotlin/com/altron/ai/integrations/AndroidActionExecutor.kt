@@ -12,10 +12,6 @@ data class ActionResult(
     val message: String
 )
 
-/**
- * Executes verified native Android operations via official APIs and Intents.
- * Never claims an action succeeded unless Android actually resolves/executes it.
- */
 class AndroidActionExecutor(
     private val context: Context,
     private val router: CommunicationRouter = CommunicationRouter()
@@ -92,26 +88,24 @@ class AndroidActionExecutor(
             context.startActivity(launchIntent)
             ActionResult(true, "Launched $appQuery.")
         } else {
-            ActionResult(false, "Could not find an installed app matching "$appQuery".")
+            ActionResult(false, "Could not find an installed app matching \"$appQuery\".")
         }
     }
 
-    /**
-     * Tier 1 Draft Only: opens composer with draft fields populated; NEVER sends automatically.
-     */
     fun openEmailDraft(recipientHint: String, subjectHint: String, isProfessional: Boolean): ActionResult {
         val (preferredPkg, label) = router.resolveEmailPackage(isProfessional)
+        val bodyText = """
+            Hi $recipientHint,
+
+            Draft prepared locally by A.L.T.R.O.N. regarding: $subjectHint.
+
+            Review before sending.
+        """.trimIndent()
+
         val intent = Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.parse("mailto:")
             putExtra(Intent.EXTRA_SUBJECT, subjectHint)
-            putExtra(
-                Intent.EXTRA_TEXT,
-                "Hi $recipientHint,
-
-Draft prepared locally by A.L.T.R.O.N. regarding: $subjectHint.
-
-Review before sending."
-            )
+            putExtra(Intent.EXTRA_TEXT, bodyText)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
 
