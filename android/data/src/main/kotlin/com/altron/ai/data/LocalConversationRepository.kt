@@ -28,43 +28,51 @@ class LocalConversationRepository(context: Context) : ConversationRepository {
         refreshSync()
     }
 
-    override suspend fun saveMessage(message: ChatMessage) = withContext(Dispatchers.IO) {
-        val values = ContentValues().apply {
-            put("id", message.id)
-            put("role", message.role.name)
-            put("content", message.content)
-            put("execution_path", message.executionPath.name)
-            put("latency_ms", message.latencyMs)
-            put("timestamp_ms", message.timestampMs)
+    override suspend fun saveMessage(message: ChatMessage) {
+        withContext(Dispatchers.IO) {
+            val values = ContentValues().apply {
+                put("id", message.id)
+                put("role", message.role.name)
+                put("content", message.content)
+                put("execution_path", message.executionPath.name)
+                put("latency_ms", message.latencyMs)
+                put("timestamp_ms", message.timestampMs)
+            }
+            dbHelper.writableDatabase.insert("messages", null, values)
+            refreshSync()
         }
-        dbHelper.writableDatabase.insert("messages", null, values)
-        refreshSync()
     }
 
-    override suspend fun saveAuditLog(entry: AuditLogEntry) = withContext(Dispatchers.IO) {
-        val values = ContentValues().apply {
-            put("id", entry.id)
-            put("action_name", entry.actionName)
-            put("summary", entry.summary)
-            put("permission_tier", entry.tier.name)
-            put("status", entry.status)
-            put("timestamp_ms", entry.timestampMs)
+    override suspend fun saveAuditLog(entry: AuditLogEntry) {
+        withContext(Dispatchers.IO) {
+            val values = ContentValues().apply {
+                put("id", entry.id)
+                put("action_name", entry.actionName)
+                put("summary", entry.summary)
+                put("permission_tier", entry.tier.name)
+                put("status", entry.status)
+                put("timestamp_ms", entry.timestampMs)
+            }
+            dbHelper.writableDatabase.insert("audit_logs", null, values)
+            refreshSync()
         }
-        dbHelper.writableDatabase.insert("audit_logs", null, values)
-        refreshSync()
     }
 
-    override suspend fun saveQuickNote(content: String) = withContext(Dispatchers.IO) {
-        val values = ContentValues().apply {
-            put("content", content)
-            put("timestamp_ms", System.currentTimeMillis())
+    override suspend fun saveQuickNote(content: String) {
+        withContext(Dispatchers.IO) {
+            val values = ContentValues().apply {
+                put("content", content)
+                put("timestamp_ms", System.currentTimeMillis())
+            }
+            dbHelper.writableDatabase.insert("quick_notes", null, values)
         }
-        dbHelper.writableDatabase.insert("quick_notes", null, values)
     }
 
-    override suspend fun clearConversationHistory() = withContext(Dispatchers.IO) {
-        dbHelper.writableDatabase.delete("messages", null, null)
-        refreshSync()
+    override suspend fun clearConversationHistory() {
+        withContext(Dispatchers.IO) {
+            dbHelper.writableDatabase.delete("messages", null, null)
+            refreshSync()
+        }
     }
 
     private fun refreshSync() {
